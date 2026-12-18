@@ -69,9 +69,58 @@ nav { height: 76px; gap: 36px; font-weight: bold; }
 
 /* 首頁 */
 .hero {
-    background: #a4e6ff url("assets/meadow.webp") center / cover no-repeat;
-    min-height: clamp(400px, 33.33vw, 640px);
+    position: relative;
+    isolation: isolate;
+    background: #a4e6ff;
+    min-height: max(400px, 33.33vw);
     display: flex;
+}
+.scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity .5s;
+}
+.scene.active { opacity: 1; }
+.scene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.carousel {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    background: #ffffffed;
+    border: 1.5px solid var(--ink);
+    border-radius: 20px;
+    padding: 0 5px;
+}
+.carousel button { width: 27px; height: 32px; display: grid; place-items: center; }
+.dot::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+}
+.dot[aria-current]::before { background: var(--ink); }
+.dot:hover::before { background: var(--blue); }
+#playback::before {
+    content: "";
+    width: 4px;
+    height: 12px;
+    border-inline: 3px solid;
+}
+#playback.paused::before {
+    width: 0;
+    height: 0;
+    border: 7px solid transparent;
+    border-right: 0;
+    border-left: 11px solid;
+}
+@media (prefers-reduced-motion: reduce) {
+    .scene { transition: none; }
 }
 .hero .container { padding-bottom: 3%; }
 .school { font-weight: bold; font-size: 17px; gap: 10px; }
@@ -85,7 +134,6 @@ nav { height: 76px; gap: 36px; font-weight: bold; }
 }
 .hero h1 span { background: linear-gradient(transparent 79%, #ffdc6c 79% 94%, transparent 94%); }
 .hero h1 img { width: .86em; margin-left: .2em; vertical-align: .17em; }
-.intro { font-size: clamp(16px, 1.3vw, 19px); }
 .actions { gap: 18px; margin-top: 31px; }
 .actions .primary { min-width: 132px; }
 
@@ -207,15 +255,15 @@ td button:hover, #pages button:hover, .back:hover, #search button[type=reset]:ho
 
 @media (max-width: 1100px) {
     .container { width: 90%; }
+    .scene img { object-position: 68% center; }
     .cards { gap: 14px; }
     .card strong, .result, .card time { margin-inline: 12px; }
 }
 @media (max-width: 900px) {
     nav { gap: 22px; }
     .cards { grid-template-columns: 1fr 1fr; }
-    .hero { min-height: 350px; background-position: 60% center; }
+    .hero { min-height: 350px; }
     .hero h1 { font-size: 38px; }
-    .intro { max-width: 20em; }
     .actions { margin-top: 19px; }
 }
 @media (max-width: 700px) {
@@ -225,17 +273,23 @@ td button:hover, #pages button:hover, .back:hover, #search button[type=reset]:ho
     .nav-link { font-size: 14px; }
     .nav-link[href="#contacts"], .nav-link[href="#home"] { display: none; }
     .small { font-size: 14px; padding: 5px 10px; gap: 5px; }
-    .hero {
-        background-size: auto 260px;
-        background-position: 90% bottom;
-        background-image: linear-gradient(#a4e6ff, transparent 26%), url("assets/meadow.webp");
-        min-height: 460px;
+    .hero { min-height: 440px; }
+    .meadow { background: #a4e6ff; }
+    .beach { background: #92ddff; }
+    .lake { background: #c7b6f5; }
+    .scene img {
+        position: absolute;
+        bottom: 0;
+        height: 260px;
+        object-position: 90% bottom;
+        mask-image: linear-gradient(transparent, black 18%);
     }
+    .carousel { bottom: 5px; }
+    .carousel button { height: 28px; }
     .hero .container { text-align: center; margin: 0 auto; padding: 34px 0 0; }
     .school, .actions { justify-content: center; font-size: 14px; }
     .school svg { width: 21px; }
     .hero h1 { font-size: clamp(31px, 9vw, 42px); margin: 10px 0; }
-    .intro { font-size: 14px; max-width: none; }
     .actions { gap: 12px; }
     .actions .primary { min-width: 104px; }
     .btn:not(.small) { padding: 8px 14px; font-size: 15px; }
@@ -261,6 +315,5 @@ td button:hover, #pages button:hover, .back:hover, #search button[type=reset]:ho
 }
 @media (max-width: 370px) {
     .nav-link { display: none; }
-    .hero { min-height: 485px; }
     .card strong, .result, .card time { margin-inline: 8px; }
 }

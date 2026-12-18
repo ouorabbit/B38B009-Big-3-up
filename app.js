@@ -3,6 +3,41 @@ const demo = location.hostname.endsWith('.github.io') || location.protocol === '
     || new URLSearchParams(location.search).get('demo') === '1';
 let loggedIn = false;
 
+// 首頁背景每五秒換一張，手動選圖後重新計時。
+const scenes = document.querySelectorAll('.scene');
+const dots = document.querySelectorAll('.carousel .dot');
+const playback = $('#playback');
+let current = 0;
+let timer;
+
+function showScene(index) {
+    scenes[current].classList.remove('active');
+    dots[current].removeAttribute('aria-current');
+    current = index;
+    scenes[current].classList.add('active');
+    dots[current].setAttribute('aria-current', 'true');
+}
+
+function playCarousel(playing) {
+    clearInterval(timer);
+    playback.classList.toggle('paused', !playing);
+    playback.title = playing ? '暫停輪播' : '播放輪播';
+    playback.setAttribute('aria-label', playback.title);
+    if (playing) {
+        timer = setInterval(() => showScene((current + 1) % scenes.length), 5000);
+    }
+}
+
+dots.forEach((dot, index) => {
+    dot.onclick = () => {
+        showScene(index);
+        if (!playback.classList.contains('paused')) playCarousel(true);
+    };
+});
+playback.onclick = () => playCarousel(playback.classList.contains('paused'));
+playCarousel(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+$('.carousel').hidden = false;
+
 // GitHub Pages 無法執行 PHP，教室的 Apache 則使用 PHP 和 MySQL。
 async function request(action, data = {}) {
     if (demo) return demoRequest(action, data);
