@@ -2,7 +2,7 @@
 
 嶺東科技大學資訊管理系 · B38B009 · 網站規劃與建置期末作品
 
-[開啟線上展示版](https://ouorabbit.github.io/B38B009-Big-3-up/)
+![網站首頁](home.png)
 
 首頁有個人介紹及四張證照，點選證照可以看詳細資料。按「登入」或「通訊錄管理」都可以進入登入畫面。
 
@@ -33,5 +33,9 @@ $password = '填入本機的 MySQL 密碼';
 ## 兩種執行方式
 
 - **課堂版**使用 `php/login.php` 檢查帳密與登入狀態，`php/contacts.php` 負責查詢、新增、修改和刪除。連線設定在 `php/common.php`。
-- **展示版**供 GitHub Pages 使用。直接開啟 HTML 或在網址加上 `?demo=1` 也會使用 `demo.js`。登入狀態保存在該分頁，通訊錄保存在該瀏覽器的 localStorage，不會與 MySQL 同步。部分瀏覽器限制本機檔案儲存，建議用上方的線上連結。
+- **展示版**供 GitHub Pages 使用。直接開啟 HTML 或在網址加上 `?demo=1` 也會使用 `demo.js`。登入狀態保存在該分頁，通訊錄保存在該瀏覽器的 localStorage，不會與 MySQL 同步。部分瀏覽器限制本機檔案儲存，可改用本機伺服器。
 - 兩版共用 `index.html`、`style.css` 和 `app.js`。學期作業的測試帳密是公開的，請只使用虛構資料。展示版沒有伺服器端權限驗證。
+
+## 發布到 GitHub Pages
+
+在儲存庫的 Settings → Pages，選擇 Deploy from a branch，選取 `main` 和 `/ (root)` 並按 Save。完成部署後可從 Pages 的 Visit site 開啟展示版。
