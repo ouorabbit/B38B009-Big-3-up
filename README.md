@@ -38,4 +38,8 @@ $password = '填入本機的 MySQL 密碼';
 
 ## 發布到 GitHub Pages
 
-在儲存庫的 Settings → Pages，選擇 Deploy from a branch，選取 `main` 和 `/ (root)` 並按 Save。完成部署後可從 Pages 的 Visit site 開啟展示版。
+[開啟線上展示版](https://ouorabbit.github.io/B38B009-Big-3-up/)
+
+儲存庫的 Settings → Pages 使用 Deploy from a branch，來源為 `main` 的 `/docs`。根目錄保留給 XAMPP 課堂版。
+
+修改首頁後，將根目錄的 `index.html`、`style.css`、`app.js`、`demo.js` 和 `assets` 複製到 `docs` 覆蓋舊版，一起提交到 `main` 即可更新網站。請勿複製 PHP、資料庫或本機設定檔到 `docs`。
