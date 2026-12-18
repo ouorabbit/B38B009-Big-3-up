@@ -322,9 +322,16 @@ td button:hover, #pages button:hover, .back:hover, #search button[type=reset]:ho
 html {
     --frame: clamp(4px, 1.2vmin, 14px);
     --corner: calc(var(--frame) * 1.8);
-    scroll-padding-block: calc(var(--frame) + 2px);
+    height: 100%;
+    overflow: hidden;
+    padding: var(--frame);
+    background: black;
 }
-body { padding-block: var(--frame); }
+body {
+    height: 100%;
+    overflow: auto;
+    border-radius: var(--corner);
+}
 body::before, body::after {
     content: "";
     position: fixed;
@@ -350,8 +357,7 @@ body::after {
     border-radius: var(--corner);
     outline: calc(var(--frame) * 2) solid black;
     outline-offset: calc(var(--frame) - 2px);
-    box-shadow: 0 0 0 1px #fffc, 0 0 4px 2px #000a,
-                inset 0 0 5px #0004;
+    box-shadow: 0 0 0 1px #fffc, 0 0 4px 2px #000a;
 }
 @supports not ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
     body::before { display: none; }

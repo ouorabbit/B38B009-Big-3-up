@@ -143,7 +143,7 @@ async function showPage() {
     $('#home').hidden = openBook;
     $('#contacts').hidden = !openBook;
     if (hash === '#certificates') $('#certificates').scrollIntoView();
-    else window.scrollTo(0, 0);
+    else document.body.scrollTo(0, 0);
     if (openBook) await loadContacts();
 }
 
