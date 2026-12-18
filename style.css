@@ -1,0 +1,266 @@
+:root {
+    --ink: #1e304d;
+    --blue: #3169c9;
+    --line: #d6e0eb;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    margin: 0;
+    color: var(--ink);
+    background: #fcfdff;
+    font: 16px/1.6 Arial, "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+}
+.container { width: min(84%, 1120px); margin: auto; }
+a, button { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; padding: 0; border: 0; background: none; }
+button:disabled { cursor: wait; opacity: .6; }
+h1, h2, p { margin: 0; }
+svg {
+    width: 1.25em;
+    height: 1.25em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 24px;
+    border: 2px solid var(--ink);
+    border-radius: 9px;
+    background: white;
+    box-shadow: 0 3px var(--ink);
+    font-size: 17px;
+    font-weight: bold;
+}
+.small { padding: 6px 17px; font-size: 16px; box-shadow: 0 2px var(--ink); }
+.primary { background: #386fde; color: white; }
+.danger { background: #bb3442; color: white; }
+.btn:hover { filter: brightness(.95); }
+.btn:active { transform: translateY(2px); box-shadow: none; }
+
+/* 導覽列 */
+header { background: white; border-bottom: 1px solid #b7d0dc; }
+nav, .brand, .actions, .school, h2, .row, #contacts h1 {
+    display: flex;
+    align-items: center;
+}
+nav { height: 76px; gap: 36px; font-weight: bold; }
+.brand { gap: 12px; margin-right: auto; font-size: 23px; letter-spacing: 1px; }
+.brand img { width: 39px; }
+.nav-link { position: relative; }
+.nav-link:hover, .nav-link[aria-current] { color: var(--blue); }
+.nav-link[aria-current]::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: currentColor;
+}
+
+/* 首頁 */
+.hero {
+    background: #a4e6ff url("assets/meadow.webp") center / cover no-repeat;
+    min-height: clamp(400px, 33.33vw, 640px);
+    display: flex;
+}
+.hero .container { padding-bottom: 3%; }
+.school { font-weight: bold; font-size: 17px; gap: 10px; }
+.school svg { width: 25px; height: 25px; }
+.school i { height: 15px; border-left: 2px solid #526d85; margin: 0 3px; }
+.hero h1 {
+    font-size: clamp(42px, 4.35vw, 68px);
+    line-height: 1.35;
+    margin: 13px 0 16px;
+    letter-spacing: .035em;
+}
+.hero h1 span { background: linear-gradient(transparent 79%, #ffdc6c 79% 94%, transparent 94%); }
+.hero h1 img { width: .86em; margin-left: .2em; vertical-align: .17em; }
+.intro { font-size: clamp(16px, 1.3vw, 19px); }
+.actions { gap: 18px; margin-top: 31px; }
+.actions .primary { min-width: 132px; }
+
+/* 證照 */
+#certificates { padding: 40px 0 60px; }
+h2 { gap: 13px; font-size: 26px; letter-spacing: .04em; }
+h2 img { width: 32px; }
+#certificates h2::after { content: ""; flex: 1; border-top: 3px dotted #c4d2df; margin-left: 10px; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 22px; }
+.card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    border: 1.5px solid #b4c4d7;
+    box-shadow: 0 3px #dbe5f0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--blue); }
+.picture {
+    display: flex;
+    width: 100%;
+    height: clamp(102px, 8.7vw, 128px);
+    border-bottom: 1px solid #182e4f15;
+    position: relative;
+}
+.blue { background: #d5ebff; }
+.orange { background: #ffead3; }
+.purple { background: #ece3ff; }
+.green { background: #dcf5e4; }
+.picture img { height: 64%; margin: auto; }
+.picture::before, .picture::after {
+    content: "";
+    background: #fff;
+    width: 15px;
+    height: 15px;
+    position: absolute;
+    left: 18%;
+    top: 34%;
+    clip-path: polygon(38% 0,62% 0,62% 30%,70% 30%,70% 38%,100% 38%,100% 62%,70% 62%,70% 70%,62% 70%,62% 100%,38% 100%,38% 70%,30% 70%,30% 62%,0 62%,0 38%,30% 38%,30% 30%,38% 30%);
+}
+.picture::after { left: 77%; top: 59%; width: 11px; height: 11px; }
+.card strong { margin: 17px 17px 2px; font-size: clamp(16px, 1.33vw, 18px); }
+.card time { margin: 0 17px 14px; font-size: 14px; color: #596a82; }
+.result {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--blue);
+    font-weight: bold;
+    margin: auto 17px 15px;
+}
+footer { padding: 22px; text-align: center; color: #536680; font-size: 14px; border-top: 1px solid var(--line); }
+
+/* 表單與對話框 */
+body:has(dialog[open]) { overflow: hidden; }
+dialog {
+    color: inherit;
+    width: min(92%, 440px);
+    border: 2px solid var(--ink);
+    box-shadow: 0 5px var(--ink);
+    border-radius: 15px;
+    padding: 30px;
+}
+dialog::backdrop { background: #18274680; }
+dialog h2 { font-size: 22px; padding-right: 24px; }
+dialog p { margin: 14px 0; }
+.close { position: absolute; right: 14px; top: 13px; font-size: 28px; line-height: 36px; width: 36px; }
+.cancel { margin-left: 18px; font-weight: bold; padding: 10px; }
+.close:hover, .cancel:hover { color: var(--blue); }
+dl { display: grid; grid-template-columns: 1fr auto; margin: 0; }
+dt, dd { border-top: 1px solid var(--line); margin: 0; padding: 8px 0; }
+dd { text-align: right; font-weight: bold; }
+#score { color: var(--blue); font-weight: bold; }
+label { display: block; font-weight: bold; margin-top: 14px; }
+input {
+    padding: 9px 12px;
+    border: 1px solid #98a9c3;
+    border-radius: 7px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 5px;
+    font-weight: normal;
+}
+[role=alert], .delete { color: #b22e3d; }
+#login .btn { width: 100%; }
+.hint { margin: 21px 0 0; font-size: 15px; color: #55657b; }
+#login .hint { text-align: center; }
+
+/* 通訊錄 */
+#contacts { max-width: 850px; padding: 54px 0; min-height: 80vh; }
+.row { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+#contacts h1 { font-size: 28px; gap: 10px; }
+#search { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 15px; margin: 24px 0; }
+#search input { margin: 0; }
+#message { color: var(--blue); margin-bottom: 10px; }
+table {
+    width: 100%;
+    background: white;
+    border-spacing: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    text-align: center;
+}
+th { background: #dfedfc; }
+th, td { padding: 14px 6px; }
+td { border-top: 1px solid var(--line); overflow-wrap: anywhere; max-width: 200px; }
+td:first-child, td:last-child, th { white-space: nowrap; }
+td button, #pages button { padding: 4px 8px; }
+td button:first-child, .back, #pages button { color: var(--blue); }
+td button:hover, #pages button:hover, .back:hover, #search button[type=reset]:hover { text-decoration: underline; }
+#pages [aria-current] { background: var(--blue); border-radius: 5px; color: white; }
+.back { display: inline-block; margin-top: 34px; }
+
+@media (max-width: 1100px) {
+    .container { width: 90%; }
+    .cards { gap: 14px; }
+    .card strong, .result, .card time { margin-inline: 12px; }
+}
+@media (max-width: 900px) {
+    nav { gap: 22px; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .hero { min-height: 350px; background-position: 60% center; }
+    .hero h1 { font-size: 38px; }
+    .intro { max-width: 20em; }
+    .actions { margin-top: 19px; }
+}
+@media (max-width: 700px) {
+    nav { height: 63px; gap: 16px; }
+    .brand { font-size: 18px; gap: 7px; }
+    .brand img { width: 31px; }
+    .nav-link { font-size: 14px; }
+    .nav-link[href="#contacts"], .nav-link[href="#home"] { display: none; }
+    .small { font-size: 14px; padding: 5px 10px; gap: 5px; }
+    .hero {
+        background-size: auto 260px;
+        background-position: 90% bottom;
+        background-image: linear-gradient(#a4e6ff, transparent 26%), url("assets/meadow.webp");
+        min-height: 460px;
+    }
+    .hero .container { text-align: center; margin: 0 auto; padding: 34px 0 0; }
+    .school, .actions { justify-content: center; font-size: 14px; }
+    .school svg { width: 21px; }
+    .hero h1 { font-size: clamp(31px, 9vw, 42px); margin: 10px 0; }
+    .intro { font-size: 14px; max-width: none; }
+    .actions { gap: 12px; }
+    .actions .primary { min-width: 104px; }
+    .btn:not(.small) { padding: 8px 14px; font-size: 15px; }
+    #certificates { padding: 26px 0 40px; }
+    h2 { font-size: 21px; gap: 10px; }
+    h2 img { width: 26px; }
+    .cards { gap: 16px 12px; margin-top: 17px; }
+    .picture { height: 87px; }
+    .picture::before { left: 12%; width: 10px; height: 10px; }
+    .picture::after { left: 82%; }
+    .card strong, .result { font-size: 15px; }
+    .card strong { line-height: 1.45; margin-top: 12px; }
+    .card time { font-size: 13px; margin-bottom: 9px; }
+    .result { margin-bottom: 10px; }
+    dialog { padding: 24px 18px; }
+    #contacts { padding: 30px 0; }
+    #contacts h1 { font-size: 20px; gap: 6px; }
+    #search { grid-template-columns: 1fr 1fr; gap: 10px; }
+    table { font-size: 14px; }
+    th, td { padding: 12px 3px; }
+    td button { padding: 5px; }
+    #pages button { padding: 5px; }
+}
+@media (max-width: 370px) {
+    .nav-link { display: none; }
+    .hero { min-height: 485px; }
+    .card strong, .result, .card time { margin-inline: 8px; }
+}
