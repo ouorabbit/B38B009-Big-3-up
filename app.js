@@ -3,40 +3,28 @@ const demo = location.hostname.endsWith('.github.io') || location.protocol === '
     || new URLSearchParams(location.search).get('demo') === '1';
 let loggedIn = false;
 
-// 首頁背景每五秒換一張，手動選圖後重新計時。
-const scenes = document.querySelectorAll('.scene');
-const dots = document.querySelectorAll('.carousel .dot');
+// Bootstrap 輪播，每五秒換一張。
+const scenery = $('#scenery');
+const carousel = new bootstrap.Carousel(scenery);
+const dots = document.querySelectorAll('.dot');
 const playback = $('#playback');
-let current = 0;
-let timer;
-
-function showScene(index) {
-    scenes[current].classList.remove('active');
-    dots[current].removeAttribute('aria-current');
-    current = index;
-    scenes[current].classList.add('active');
-    dots[current].setAttribute('aria-current', 'true');
-}
-
 function playCarousel(playing) {
-    clearInterval(timer);
+    if (playing) carousel.cycle();
+    else carousel.pause();
     playback.classList.toggle('paused', !playing);
     playback.title = playing ? '暫停輪播' : '播放輪播';
     playback.setAttribute('aria-label', playback.title);
-    if (playing) {
-        timer = setInterval(() => showScene((current + 1) % scenes.length), 5000);
-    }
 }
-
-dots.forEach((dot, index) => {
-    dot.onclick = () => {
-        showScene(index);
-        if (!playback.classList.contains('paused')) playCarousel(true);
-    };
+scenery.addEventListener('slide.bs.carousel', event => {
+    dots[event.from].removeAttribute('aria-current');
+    dots[event.to].setAttribute('aria-current', 'true');
 });
 playback.onclick = () => playCarousel(playback.classList.contains('paused'));
 playCarousel(!matchMedia('(prefers-reduced-motion: reduce)').matches);
-$('.carousel').hidden = false;
+
+$('#menu').addEventListener('click', event => {
+    if (event.target.matches('a')) bootstrap.Collapse.getInstance($('#menu'))?.hide();
+});
 
 // GitHub Pages 無法執行 PHP，教室的 Apache 則使用 PHP 和 MySQL。
 async function request(action, data = {}) {
@@ -57,18 +45,25 @@ async function request(action, data = {}) {
     return result;
 }
 
-// 點證照顯示該科的成績
-for (const card of document.querySelectorAll('.card')) {
-    card.onclick = () => {
-        $('#subject').textContent = card.querySelector('strong').textContent;
-        $('#score').textContent = card.querySelector('time').textContent + '　｜　' +
-            card.querySelector('.result').textContent;
-        for (const detail of document.querySelectorAll('#certificate > div')) {
-            detail.hidden = detail.id !== card.dataset.detail;
-        }
-        $('#certificate').showModal();
-    };
+// 視窗和首頁卡片共用證照資料。
+function showCertificate(card) {
+    $('#thumb').src = card.querySelector('img').src;
+    $('#name').textContent = card.querySelector('strong').textContent;
+    $('#score').textContent = card.querySelector('time').textContent + ' ｜ ' +
+        card.querySelector('.result').textContent;
+    $('#description').textContent = card.dataset.description;
+    $('#detail-label').textContent = card.dataset.detail === 'prompt' ? '認證明細' : '成績明細';
 }
+$('#certificate').addEventListener('show.bs.modal', event => {
+    const card = event.relatedTarget;
+    bootstrap.Tab.getOrCreateInstance($('#' + card.dataset.detail + '-tab')).show();
+    showCertificate(card);
+    bootstrap.Collapse.getOrCreateInstance($('#analysis'), {toggle: false}).show();
+});
+$('#certificate').addEventListener('shown.bs.tab', event => {
+    const key = event.target.getAttribute('aria-controls');
+    showCertificate(document.querySelector('[data-detail="' + key + '"]'));
+});
 
 // 首頁、登入和登出
 function setLogin(value) {
@@ -132,9 +127,10 @@ $('#login').onclose = () => {
 };
 
 async function showPage() {
+    bootstrap.Modal.getInstance($('#certificate'))?.hide();
     const hash = location.hash || '#home';
     document.querySelector('dialog[open]')?.close();
-    for (const link of document.querySelectorAll('.nav-link')) {
+    for (const link of document.querySelectorAll('#menu .nav-link')) {
         if (link.hash === hash) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
     }
