@@ -10,8 +10,21 @@
     <script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
     <script src="demo.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="login.js" defer></script>
 </head>
 <body>
+<main id="login">
+    <form id="login-form" method="post">
+        <h1><img src="assets/rabbit.svg" alt="">會員登入</h1>
+        <label class="form-label" for="username">帳號</label>
+        <input class="form-control" id="username" name="username" required autocomplete="username" autofocus>
+        <label class="form-label" for="password">密碼</label>
+        <input class="form-control" id="password" name="password" type="password" required autocomplete="current-password">
+        <p role="alert"></p>
+        <button class="btn btn-primary primary" disabled>登入</button>
+    </form>
+</main>
+<template id="demo-site">
 <svg style="display:none" aria-hidden="true">
   <symbol id="icon-login" viewBox="0 0 24 24"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M3 12h12m-5-5 5 5-5 5"/></symbol>
   <symbol id="icon-book" viewBox="0 0 24 24"><rect x="5" y="3" width="16" height="18" rx="2"/><path d="M3 7h4m-4 5h4m-4 5h4m2.5 0a4 4 0 0 1 7 0"/><circle cx="13" cy="10" r="2.2"/></symbol>
@@ -22,7 +35,7 @@
 <header>
     <nav class="navbar navbar-expand-md container" aria-label="主選單">
         <a href="#home" class="navbar-brand brand"><img src="assets/rabbit.svg" alt="">B38B009</a>
-        <button class="btn btn-light small account"><svg><use href="#icon-login"/></svg><span>登入</span></button>
+        <button class="btn btn-light small account"><svg><use href="#icon-login"/></svg><span>登出</span></button>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="切換選單">
             <span class="navbar-toggler-icon"></span>
@@ -48,7 +61,7 @@
             <p class="school"><svg><use href="#icon-cap"/></svg>嶺東科技大學 <i></i> 資訊管理系</p>
             <h1>嗨，我是<span>胡博皓</span><img src="assets/stars.svg" alt=""></h1>
             <div class="actions">
-                <button class="btn btn-primary primary account"><svg><use href="#icon-login"/></svg><span>登入</span></button>
+                <button class="btn btn-primary primary account"><svg><use href="#icon-login"/></svg><span>登出</span></button>
                 <a class="btn btn-light" href="#contacts"><svg><use href="#icon-book"/></svg>通訊錄管理</a>
             </div>
         </div>
@@ -171,19 +184,6 @@
     </div>
 </div>
 
-<dialog id="login" aria-labelledby="login-title">
-    <form method="dialog"><button class="close" aria-label="關閉">×</button></form>
-    <h2 id="login-title"><img src="assets/rabbit.svg" alt="">會員登入</h2>
-    <p>登入後就可以管理通訊錄。</p>
-    <form id="login-form" method="post">
-        <label class="form-label">帳號<input class="form-control" name="username" required autocomplete="username" autofocus></label>
-        <label class="form-label">密碼<input class="form-control" name="password" type="password" required autocomplete="current-password"></label>
-        <p role="alert"></p>
-        <button class="btn btn-primary primary">登入</button>
-    </form>
-    <p class="hint">測試帳號 B38B009　密碼 1234</p>
-</dialog>
-
 <main id="contacts" class="container" hidden>
     <div class="contact-row">
         <h1><svg><use href="#icon-book"/></svg>通訊錄管理</h1>
@@ -228,5 +228,6 @@
     <button class="cancel" autofocus>取消</button>
 </dialog>
 <footer>© 2026 B38B009 胡博皓</footer>
+</template>
 </body>
 </html>

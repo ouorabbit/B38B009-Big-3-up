@@ -238,7 +238,6 @@ input {
 [role=alert], .delete { color: #b22e3d; }
 #login .btn { width: 100%; }
 .hint { margin: 21px 0 0; font-size: 15px; color: #55657b; }
-#login .hint { text-align: center; }
 
 /* 通訊錄 */
 #contacts { max-width: 850px; padding: 54px 0; min-height: 80vh; }
@@ -383,4 +382,41 @@ body::after {
 @supports not ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
     body::before { display: none; }
     body::after { outline-offset: 0; }
+}
+
+/* 登入入口 */
+#login {
+    min-height: 100%;
+    display: grid;
+    align-items: center;
+    padding: 36px 9%;
+    background: #96deff url("assets/meadow.webp") 69% bottom / cover no-repeat;
+}
+#login-form {
+    width: min(100%, 365px);
+    padding: 30px;
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    background: #ffffffef;
+    box-shadow: 0 5px var(--ink);
+}
+#login h1 { display: flex; align-items: center; gap: 12px; font-size: 25px; }
+#login h1 img { width: 37px; }
+#login [role=alert]:not(:empty) { margin-top: 14px; }
+#login .btn { margin-top: 22px; }
+@media (max-aspect-ratio: 2/1) {
+    #login {
+        background-image: linear-gradient(#96deff, transparent 20%), url("assets/meadow.webp");
+        background-size: auto 55vh;
+        background-position: 88% bottom;
+    }
+}
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+    #login {
+        padding: 32px 6% max(200px, 35vh);
+        justify-items: center;
+        background-size: auto max(200px, 35vh);
+        background-position: 94% bottom;
+    }
+    #login-form { padding: 24px; }
 }
